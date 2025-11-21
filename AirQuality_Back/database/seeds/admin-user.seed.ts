@@ -6,10 +6,10 @@ const createAdminUser = async () => {
   try {
     const dataSource = new DataSource({
       type: 'postgres',
-      host: process.env.DB_HOST || '34.63.123.70',
+      host: process.env.DB_HOST || '*******',
       port: parseInt(process.env.DB_PORT || '5432'),
       username: process.env.DB_USERNAME || 'postgres',
-      password: process.env.DB_PASSWORD || 'nd&%Pb+GhH*\85fM',
+      password: process.env.DB_PASSWORD || '********',
       database: process.env.DB_NAME || 'airquality',
       entities: [__dirname + '/../../src/entities/*.entity{.ts,.js}'],
       synchronize: false,
