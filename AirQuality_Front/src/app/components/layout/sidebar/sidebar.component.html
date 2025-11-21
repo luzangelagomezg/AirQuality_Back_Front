@@ -1,0 +1,143 @@
+<aside id="sidebar-left" class="sidebar-left">
+  <div class="sidebar-header">
+    <div class="sidebar-title">
+      Navegación
+    </div>
+    <div class="sidebar-toggle d-none d-md-block" data-toggle-class="sidebar-left-collapsed" data-target="html" data-fire-event="sidebar-left-toggle">
+      <i class="fas fa-bars" aria-label="Toggle sidebar"></i>
+    </div>
+  </div>
+
+  <div class="nano">
+    <div class="nano-content">
+      <nav id="menu" class="nav-main" role="navigation">
+        <ul class="nav nav-main">
+          <li>
+            <a class="nav-link" routerLink="/dashboard" routerLinkActive="nav-active">
+              <i class="bx bx-home-alt" aria-hidden="true"></i>
+              <span>Panel Principal</span>
+            </a>                        
+          </li>
+        </ul>
+      </nav>
+
+      <hr class="separator" />
+
+      <div class="sidebar-widget widget-tasks">
+        <div class="widget-header">
+          <h6>Navegación Rápida</h6>
+          <div class="widget-toggle">+</div>
+        </div>
+        <div class="widget-content">
+          <ul class="list-unstyled m-0">
+            <li>
+              <a href="#" (click)="navigateToAQISection(); $event.preventDefault()" 
+                 class="sidebar-link" 
+                 title="Ver ICA Actual y Medidores en el Dashboard">
+                <i class="bx bx-tachometer me-2"></i>
+                ICA Actual
+              </a>
+            </li>
+            <li>
+              <a href="#" (click)="navigateToTrendsSection(); $event.preventDefault()" 
+                 class="sidebar-link" 
+                 title="Ver Gráfico de Tendencias en el Dashboard">
+                <i class="bx bx-line-chart me-2"></i>
+                Tendencias
+              </a>
+            </li>
+            <li>
+              <a href="#" (click)="navigateToSensorsSection(); $event.preventDefault()" 
+                 class="sidebar-link" 
+                 title="Ver Estado de Sensores en el Dashboard">
+                <i class="bx bx-wifi me-2"></i>
+                Estado Sensores
+              </a>
+            </li>
+            <li>
+              <a href="#" (click)="navigateToAlertsSection(); $event.preventDefault()" 
+                 class="sidebar-link" 
+                 title="Ver Alertas Recientes en el Dashboard">
+                <i class="bx bx-bell me-2"></i>
+                Alertas Recientes
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="separator" />
+
+      <div class="sidebar-widget widget-stats">
+        <div class="widget-header">
+          <h6>Estadísticas del Sistema</h6>
+          <div class="widget-toggle">+</div>
+        </div>
+        <div class="widget-content">
+          <div *ngIf="loadingStats" class="text-center py-3">
+            <div class="spinner-border spinner-border-sm text-primary" role="status">
+              <span class="sr-only">Cargando estadísticas...</span>
+            </div>
+          </div>
+          
+          <ul *ngIf="!loadingStats">
+            <li>
+              <span class="stats-title" 
+                    title="Calidad del aire actual basada en las últimas mediciones de todas las estaciones">
+                Calidad del Aire Actual
+              </span>
+              <span class="stats-complete">{{ systemAQI }}%</span>
+              <div class="progress">
+                <div class="progress-bar progress-without-number" 
+                     [ngClass]="'progress-bar-' + getSystemAQIColor()"
+                     role="progressbar" 
+                     [attr.aria-valuenow]="systemAQI" 
+                     aria-valuemin="0" 
+                     aria-valuemax="100" 
+                     [style.width.%]="systemAQI">
+                  <span class="sr-only">{{ systemAQI }}% Calidad del Aire Actual</span>
+                </div>
+              </div>
+            </li>
+            <li>
+              <span class="stats-title" 
+                    title="Porcentaje de sensores activos y funcionando">
+                Cobertura de Sensores
+              </span>
+              <span class="stats-complete">{{ sensorCoverage }}%</span>
+              <div class="progress">
+                <div class="progress-bar progress-without-number" 
+                     [ngClass]="'progress-bar-' + getSensorCoverageColor()"
+                     role="progressbar" 
+                     [attr.aria-valuenow]="sensorCoverage" 
+                     aria-valuemin="0" 
+                     aria-valuemax="100" 
+                     [style.width.%]="sensorCoverage">
+                  <span class="sr-only">{{ sensorCoverage }}% Sensores Activos</span>
+                </div>
+              </div>
+            </li>
+            <li>
+              <span class="stats-title" 
+                    title="Porcentaje de alertas que han sido atendidas">
+                Gestión de Alertas
+              </span>
+              <span class="stats-complete">{{ alertLevel }}%</span>
+              <div class="progress">
+                <div class="progress-bar progress-without-number" 
+                     [ngClass]="'progress-bar-' + getAlertLevelColor()"
+                     role="progressbar" 
+                     [attr.aria-valuenow]="alertLevel" 
+                     aria-valuemin="0" 
+                     aria-valuemax="100" 
+                     [style.width.%]="alertLevel">
+                  <span class="sr-only">{{ alertLevel }}% Alertas Gestionadas</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>

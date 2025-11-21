@@ -1,0 +1,123 @@
+<header class="header">
+  <div class="logo-container">
+    <a href="#" class="logo">
+      <img src="img/logo-default-alpha.png" height="45" alt="Air Quality Admin" />
+    </a>
+    <div class="d-md-none toggle-sidebar-left" data-toggle-class="sidebar-left-opened" data-target="html" data-fire-event="sidebar-left-opened">
+      <i class="fas fa-bars" aria-label="Toggle sidebar"></i>
+    </div>
+  </div>
+
+  <!-- start: search & user box -->
+  <div class="header-right">
+    <form class="search nav-form">
+      <div class="input-group">
+        <input type="text" class="form-control" placeholder="Buscar...">
+        <button class="btn btn-default" type="submit"><i class="bx bx-search"></i></button>
+      </div>
+    </form>
+
+    <span class="separator"></span>
+
+    <ul class="notifications">
+      <li>
+        <a href="#" class="dropdown-toggle notification-icon" data-bs-toggle="dropdown">
+          <i class="bx bx-bell"></i>
+          <span class="badge" *ngIf="getUnreadCount() > 0">{{ getUnreadCount() }}</span>
+        </a>
+        <div class="dropdown-menu notification-menu">
+          <div class="notification-title">
+            <span class="float-end badge badge-default">{{ getUnreadCount() }}</span>
+            Alertas
+          </div>
+          
+          <!-- Estado de carga -->
+          <div *ngIf="loadingAlerts" class="content text-center py-3">
+            <div class="spinner-border spinner-border-sm text-primary" role="status">
+              <span class="sr-only">Cargando...</span>
+            </div>
+            <p class="text-muted mt-2 mb-0">Cargando alertas...</p>
+          </div>
+          
+          <!-- Lista de alertas -->
+          <div *ngIf="!loadingAlerts && getRecentAlerts().length > 0" class="content">
+            <ul>
+              <li *ngFor="let alert of getRecentAlerts()">
+                <a href="#" class="clearfix" (click)="openAlertDetail(alert); $event.preventDefault()">
+                  <div class="image">
+                    <i [class]="getAlertIcon(alert.content)"></i>
+                  </div>
+                  <span class="title">{{ getAlertTitle(alert.content) }}</span>
+                  <span class="message">{{ getRelativeTime(alert.alertDateTime) }}</span>
+                  <span *ngIf="!alert.isRead" class="badge bg-danger position-absolute" 
+                        style="top: 5px; right: 10px; font-size: 0.7em;">
+                    NUEVA
+                  </span>
+                </a>
+              </li>
+            </ul>
+            <hr />
+            <div class="text-end">
+              <a href="#" class="view-more" (click)="navigateToAlertsSection(); $event.preventDefault()">
+                Ver Todas ({{ getUnreadCount() }})
+              </a>
+            </div>
+          </div>
+          
+          <!-- Estado sin alertas no leídas -->
+          <div *ngIf="!loadingAlerts && getRecentAlerts().length === 0 && getUnreadCount() === 0" class="content text-center py-3">
+            <i class="bx bx-check-circle text-success" style="font-size: 2rem;"></i>
+            <p class="text-muted mt-2 mb-0">¡No hay alertas pendientes!</p>
+            <small class="text-success">Todas las alertas han sido revisadas</small>
+          </div>
+          
+          <!-- Estado cuando hay alertas pero todas están leídas -->
+          <div *ngIf="!loadingAlerts && getRecentAlerts().length === 0 && alerts.length > 0 && getUnreadCount() === 0" class="content text-center py-3">
+            <i class="bx bx-check-circle text-success" style="font-size: 2rem;"></i>
+            <p class="text-muted mt-2 mb-0">¡Todas las alertas están al día!</p>
+            <small class="text-muted">Total de alertas: {{ alerts.length }}</small>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <span class="separator"></span>
+
+    <div id="userbox" class="userbox">
+      <a href="#" data-bs-toggle="dropdown">
+        <figure class="profile-picture">
+          <img src="img/!logged-user.jpg" alt="User" class="rounded-circle" />
+        </figure>
+        <div class="profile-info">
+          <span class="name">{{ currentUser?.email || 'User' }}</span>
+          <span class="role">Administrador</span>
+        </div>
+        <i class="fa custom-caret"></i>
+      </a>
+
+      <div class="dropdown-menu">
+        <ul class="list-unstyled mb-2">
+          <li class="divider"></li>
+          <li>
+            <a role="menuitem" tabindex="-1" href="#"><i class="bx bx-user-circle"></i> Mi Perfil</a>
+          </li>
+          <li>
+            <a role="menuitem" tabindex="-1" href="#"><i class="bx bx-lock"></i> Bloquear Pantalla</a>
+          </li>
+          <li>
+            <a role="menuitem" tabindex="-1" (click)="logout()"><i class="bx bx-power-off"></i> Cerrar Sesión</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- end: search & user box -->
+</header>
+
+<!-- Modal de detalle de alerta -->
+<app-alert-detail-modal 
+  [isVisible]="showAlertModal"
+  [alert]="selectedAlert"
+  (close)="closeAlertModal()"
+  (markAsRead)="markAlertAsRead($event)">
+</app-alert-detail-modal>

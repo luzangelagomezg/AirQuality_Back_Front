@@ -1,0 +1,379 @@
+<header class="page-header">
+  <h2>Panel de Calidad del Aire</h2>
+  <div class="right-wrapper text-end">
+    <button type="button" class="btn btn-outline-info btn-sm me-2" (click)="openHelpModal()" title="Ayuda sobre ICA">
+      <i class="fa fa-question-circle"></i> Ayuda ICA
+    </button>
+    <ol class="breadcrumbs">
+      <li>
+        <a href="#">
+          <i class="bx bx-home-alt"></i>
+        </a>
+      </li>
+      <li><span>Panel Principal</span></li>
+    </ol>
+  </div>
+</header>
+
+<!-- start: page -->
+<div *ngIf="error" class="alert alert-danger" role="alert">
+  {{ error }}
+</div>
+
+<div class="row">
+  <div class="col-lg-6 mb-3" id="resumen-general">
+    <section class="card">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-xl-8">
+            <div class="chart-data-selector ready">
+              <h2>
+                Estaciones:
+                <strong>
+                  <span class="multiselect-native-select">
+                    <div class="btn-group">
+                      <button type="button" class="multiselect dropdown-toggle form-select text-center" 
+                              data-bs-toggle="dropdown" 
+                              [title]="selectedStation?.stationName || 'Seleccionar estación'" 
+                              aria-expanded="false"
+                              [disabled]="loading">
+                        <span class="multiselect-selected-text">
+                          {{ loading ? 'Cargando...' : (selectedStation?.stationName || 'Seleccionar estación') }}
+                        </span>
+                      </button>
+                      <div class="multiselect-container dropdown-menu">
+                        <button type="button" 
+                                *ngFor="let station of stations" 
+                                class="multiselect-option dropdown-item" 
+                                [class.active]="selectedStation?.stationID === station.stationID"
+                                [title]="station.stationName"
+                                (click)="onStationSelected(station)">
+                          <span class="form-check">
+                            <input class="form-check-input" 
+                                   type="radio" 
+                                   [value]="station.stationID"
+                                   [checked]="selectedStation?.stationID === station.stationID">
+                            <label class="form-check-label">{{ station.stationName }}</label>
+                          </span>
+                        </button>
+                        <div *ngIf="stations.length === 0 && !loading" class="dropdown-item text-muted">
+                          No hay estaciones disponibles
+                        </div>
+                      </div>
+                    </div>
+                  </span>
+                </strong>
+              </h2>
+              <div class="chart chart-sm mt-3" style="height: 203px;">
+                <div *ngIf="loadingMeasurements" style="height: 100%; display: flex; align-items: center; justify-content: center;">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only">Cargando mediciones...</span>
+                  </div>
+                </div>
+                <div *ngIf="!loadingMeasurements" echarts [options]="airQualityChartOptions" style="height: 100%; width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-4 text-center">
+            <h2 class="card-title mt-3">
+              ICA Actual 
+              <span *ngIf="hasCurrentAlert()" 
+                    class="badge ms-2"
+                    [ngClass]="{
+                      'bg-warning text-dark': recentAQI > 50 && recentAQI <= 100,
+                      'bg-warning': recentAQI > 100 && recentAQI <= 150,
+                      'bg-danger': recentAQI > 150 && recentAQI <= 200,
+                      'bg-dark': recentAQI > 200
+                    }">
+                {{ getAlertText() }}
+              </span>
+            </h2>
+            <div class="liquid-meter-wrapper liquid-meter-sm mt-3">
+              <app-liquid-meter 
+                [value]="formatAQI(recentAQI)"
+                [maxValue]="300"
+                [label]="'ICA'"
+                [category]="getAQICategory(recentAQI).text"
+                [categoryColor]="getAQICategory(recentAQI).bgColor">
+              </app-liquid-meter>
+              <div class="liquid-meter-selector mt-4 pt-1">
+                <small class="text-muted d-block">Última medición:</small>
+                <small class="text-primary">{{ recentMeasurementTime || 'Sin datos' }}</small>
+                <div *ngIf="hasCurrentAlert()" class="mt-2">
+                  <small class="text-danger">
+                    <i class="fa fa-exclamation-triangle me-1"></i>
+                    Nivel de contaminación elevado
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="col-lg-6">
+    <div class="row mb-3">
+      <div class="col-xl-6">
+        <section class="card card-featured-left card-featured-primary mb-3">
+          <div class="card-body">
+            <div class="widget-summary">
+              <div class="widget-summary-col widget-summary-col-icon">
+                <div class="summary-icon bg-primary">
+                  <i class="bx bx-cloud"></i>
+                </div>
+              </div>
+              <div class="widget-summary-col">
+                <div class="summary">
+                  <h4 class="title">Sensores Activos</h4>
+                  <div class="info">
+                    <strong class="amount">{{ activeStations }}</strong>
+                    <span class="text-primary">({{ stations.length - activeStations }} desconectados)</span>
+                  </div>
+                </div>
+                <div class="summary-footer">
+                  <a class="text-muted text-uppercase" href="#">(Actualizar)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="col-xl-6">
+        <section class="card card-featured-left card-featured-secondary">
+          <div class="card-body">
+            <div class="widget-summary">
+              <div class="widget-summary-col widget-summary-col-icon">
+                <div class="summary-icon" 
+                     [style.background-color]="getAQICategory(averageAQI).bgColor">
+                  <i class="bx bx-bar-chart-alt-2" style="color: white;"></i>
+                </div>
+              </div>
+              <div class="widget-summary-col">
+                <div class="summary">
+                  <h4 class="title">ICA Promedio</h4>
+                  <div class="info">
+                    <strong class="amount">{{ formatAQI(averageAQI) }}</strong>
+                    <small class="text-muted d-block">(últimos 30 registros)</small>
+                  </div>
+                </div>
+                <div class="summary-footer">
+                  <a class="text-muted text-uppercase" href="#" 
+                     [ngClass]="'text-' + getAQICategory(averageAQI).color">
+                    ({{ getAQICategory(averageAQI).text.toLowerCase() }})
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-xl-6">
+        <section class="card card-featured-left card-featured-tertiary mb-3">
+          <div class="card-body">
+            <div class="widget-summary">
+              <div class="widget-summary-col widget-summary-col-icon">
+                <div class="summary-icon bg-tertiary">
+                  <i class="bx bx-wind"></i>
+                </div>
+              </div>
+              <div class="widget-summary-col">
+                <div class="summary">
+                  <h4 class="title">Total de Registros</h4>
+                  <div class="info">
+                    <strong class="amount">{{ totalReadings }}</strong>
+                  </div>
+                </div>
+                <div class="summary-footer">
+                  <a class="text-muted text-uppercase" href="#">(Actualizar)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="col-xl-6">
+        <section class="card card-featured-left card-featured-quaternary">
+          <div class="card-body">
+            <div class="widget-summary">
+              <div class="widget-summary-col widget-summary-col-icon">
+                <div class="summary-icon bg-quaternary">
+                  <i class="bx bx-error-alt"></i>
+                </div>
+              </div>
+              <div class="widget-summary-col">
+                <div class="summary">
+                  <h4 class="title">Registros de Riesgo</h4>
+                  <div class="info">
+                    <strong class="amount">{{ riskReadings }}</strong>
+                  </div>
+                </div>
+                <div class="summary-footer">
+                  <a class="text-muted text-uppercase" href="#">(ICA > 50)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row pt-4">
+  <div class="col-lg-6 mb-4 mb-lg-0">
+    <section class="card" id="tendencias-calidad">
+      <header class="card-header">
+        <div class="card-actions">
+          <a href="#" class="card-action card-action-toggle" data-card-toggle></a>
+          <a href="#" class="card-action card-action-dismiss" data-card-dismiss></a>
+        </div>
+        <h2 class="card-title">Tendencias de Calidad del Aire</h2>
+        <p class="card-subtitle">Monitoreo de los datos historicos de calidad del aire para análisis de tendencias.</p>
+        
+        <!-- Controles de carga inteligente -->
+        <div class="row mt-2 mb-2">
+          <div class="col-md-8">
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <span *ngIf="hasMoreData" class="badge bg-secondary">
+                <i class="fa fa-clock-o me-1"></i>
+                Más datos disponibles
+              </span>
+            </div>
+          </div>
+          <div class="col-md-4 text-end">
+            <button *ngIf="hasMoreData" 
+                    type="button" 
+                    class="btn btn-sm btn-outline-primary"
+                    [disabled]="loadingMoreData || loadingMeasurements"
+                    (click)="loadMoreTrendsData()">
+              <span *ngIf="loadingMoreData" class="spinner-border spinner-border-sm me-1" role="status"></span>
+              <i *ngIf="!loadingMoreData" class="fa fa-plus me-1"></i>
+              {{ loadingMoreData ? 'Cargando...' : 'Cargar más' }}
+            </button>
+          </div>
+        </div>
+      </header>
+      <div class="card-body">
+        <div class="chart chart-md" style="height: 300px;">
+          <div *ngIf="loadingMeasurements" style="height: 100%; display: flex; align-items: center; justify-content: center;">
+            <div class="spinner-border text-primary" role="status">
+              <span class="sr-only">Cargando datos...</span>
+            </div>
+          </div>
+          <div *ngIf="!loadingMeasurements" echarts [options]="trendsChartOptions" style="height: 100%; width: 100%;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="col-lg-6">
+    <section class="card" id="estado-sensores">
+      <header class="card-header">
+        <div class="card-actions">
+          <a href="#" class="card-action card-action-toggle" data-card-toggle></a>
+          <a href="#" class="card-action card-action-dismiss" data-card-dismiss></a>
+        </div>
+        <h2 class="card-title">Estado de Sensores</h2>
+        <p class="card-subtitle">Monitoreo en tiempo real de todos los sensores de calidad del aire en la red.</p>
+      </header>
+      <div class="card-body">
+        <div class="chart chart-md" style="height: 300px;">
+          <div echarts [options]="sensorStatusChartOptions" style="height: 100%; width: 100%;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="row pt-4">
+  <div class="col-lg-12">
+    <section class="card" id="alertas-recientes">
+      <header class="card-header card-header-transparent">
+        <div class="card-actions">
+          <a href="#" class="card-action card-action-toggle" data-card-toggle></a>
+          <a href="#" class="card-action card-action-dismiss" data-card-dismiss></a>
+        </div>
+        <h2 class="card-title">Actividad Reciente</h2>
+      </header>
+      <div class="card-body">
+        <div *ngIf="loadingAlerts" style="display: flex; align-items: center; justify-content: center; min-height: 200px;">
+          <div class="spinner-border text-primary" role="status">
+            <span class="sr-only">Cargando alertas...</span>
+          </div>
+        </div>
+        
+        <div *ngIf="!loadingAlerts" class="timeline timeline-simple mt-3 mb-3">
+          <div class="tm-body">
+            <div class="tm-title">
+              <h5 class="m-0 pt-2 pb-2 text-dark font-weight-semibold text-uppercase">
+                Alertas Recientes
+                <span *ngIf="getUnreadAlertsCount() > 0" class="badge bg-danger ms-2">
+                  {{ getUnreadAlertsCount() }}
+                </span>
+                <span *ngIf="getUnreadAlertsCount() === 0 && alerts.length > 0" class="badge bg-success ms-2">
+                  Al día
+                </span>
+              </h5>
+            </div>
+            
+            <div *ngIf="alerts.length === 0" class="text-center text-muted py-4">
+              <i class="bx bx-info-circle mb-2" style="font-size: 2rem;"></i>
+              <p class="mb-0">No hay alertas disponibles en este momento</p>
+            </div>
+            
+            <ol *ngIf="alerts.length > 0" class="tm-items">
+              <li *ngFor="let alert of alerts; let i = index" 
+                  [class.opacity-75]="alert.isRead"
+                  (click)="markAlertAsRead(alert)"
+                  style="cursor: pointer;">
+                <div class="tm-box">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <p class="text-muted mb-1">
+                      {{ getRelativeTime(alert.alertDateTime) }}
+                      <span *ngIf="!alert.isRead" class="badge bg-danger ms-2" style="font-size: 0.7em;">
+                        NUEVA
+                      </span>
+                    </p>
+                    <small class="text-muted">ID: {{ alert.id }}</small>
+                  </div>
+                  <p class="mb-1">
+                    {{ getCleanContent(alert.content) }}
+                  </p>
+                  <div *ngIf="extractHashtags(alert.content).length > 0" class="mt-2">
+                    <span *ngFor="let hashtag of extractHashtags(alert.content)" 
+                          class="badge me-1"
+                          [ngClass]="{
+                            'bg-primary': hashtag.includes('calidaddelaire'),
+                            'bg-success': hashtag.includes('maintenance'),
+                            'bg-warning text-dark': hashtag.includes('sensor'),
+                            'bg-info': !hashtag.includes('calidaddelaire') && !hashtag.includes('maintenance') && !hashtag.includes('sensor')
+                          }">
+                      {{ hashtag }}
+                    </span>
+                  </div>
+                </div>
+              </li>
+            </ol>
+            
+            <div *ngIf="alerts.length > 5" class="text-center mt-3">
+              <button type="button" class="btn btn-outline-primary btn-sm">
+                <i class="fa fa-eye me-1"></i>
+                Ver todas las alertas ({{ alerts.length }})
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Modal de ayuda sobre ICA -->
+<app-help-modal 
+  [isVisible]="showHelpModal" 
+  (close)="closeHelpModal()">
+</app-help-modal>
+
+<!-- end: page -->

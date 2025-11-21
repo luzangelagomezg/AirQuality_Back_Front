@@ -1,0 +1,111 @@
+<div *ngIf="isVisible" class="modal-backdrop" (click)="onBackdropClick($event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4 class="modal-title">
+        <i class="fa fa-info-circle"></i> 
+        Ayuda - Índice de Calidad del Aire (ICA)
+      </h4>
+      <button type="button" class="btn-close" (click)="onClose()">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="modal-body">
+      <div class="help-section">
+        <h5>🌡️ ¿Qué es el ICA?</h5>
+        <p>
+          El <strong>Índice de Calidad del Aire (ICA)</strong> es una medida estandarizada que convierte 
+          las concentraciones de contaminantes atmosféricos en un valor numérico fácil de entender 
+          para el público general.
+        </p>
+      </div>
+
+      <div class="help-section">
+        <h5>📊 Escala del ICA</h5>
+        <div class="aqi-scale">
+          <div class="aqi-level aqi-good">
+            <span class="aqi-range">0-50</span>
+            <span class="aqi-category">Bueno</span>
+            <span class="aqi-description">Aire limpio, sin riesgos</span>
+          </div>
+          
+          <div class="aqi-level aqi-moderate">
+            <span class="aqi-range">51-100</span>
+            <span class="aqi-category">Moderado</span>
+            <span class="aqi-description">Aceptable, grupos sensibles pueden experimentar síntomas menores</span>
+          </div>
+          
+          <div class="aqi-level aqi-unhealthy-sensitive">
+            <span class="aqi-range">101-150</span>
+            <span class="aqi-category">Insalubre para grupos sensibles</span>
+            <span class="aqi-description">Grupos sensibles pueden experimentar problemas de salud</span>
+          </div>
+          
+          <div class="aqi-level aqi-unhealthy">
+            <span class="aqi-range">151-200</span>
+            <span class="aqi-category">Insalubre</span>
+            <span class="aqi-description">Todos pueden experimentar problemas de salud</span>
+          </div>
+          
+          <div class="aqi-level aqi-very-unhealthy">
+            <span class="aqi-range">201-300</span>
+            <span class="aqi-category">Muy insalubre</span>
+            <span class="aqi-description">Advertencias de salud, condiciones de emergencia</span>
+          </div>
+          
+          <div class="aqi-level aqi-hazardous">
+            <span class="aqi-range">301-500</span>
+            <span class="aqi-category">Peligroso</span>
+            <span class="aqi-description">Alerta de salud: todos pueden experimentar efectos graves</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-section">
+        <h5>🔬 Contaminantes monitoreados</h5>
+        <ul class="pollutants-list">
+          <li><strong>PM2.5:</strong> Partículas finas menores a 2.5 micrómetros</li>
+          <li><strong>PM10:</strong> Partículas menores a 10 micrómetros</li>
+          <li><strong>O₃:</strong> Ozono troposférico</li>
+          <li><strong>NO₂:</strong> Dióxido de nitrógeno</li>
+          <li><strong>SO₂:</strong> Dióxido de azufre</li>
+          <li><strong>CO:</strong> Monóxido de carbono</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <h5>📈 Cómo usar los gráficos</h5>
+        <ul>
+          <li><strong>Gráfico principal:</strong> Muestra los últimos 30 días para monitoreo diario</li>
+          <li><strong>Gráfico de tendencias:</strong> Muestra todos los datos históricos con navegación</li>
+          <li><strong>DataZoom:</strong> Use el control deslizante inferior para navegar por diferentes períodos</li>
+          <li><strong>Zoom interno:</strong> Haga clic y arrastre en el gráfico para hacer zoom</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <h5>🌍 Estándares internacionales</h5>
+        <div class="standards-grid">
+          <div class="standard-item">
+            <strong>USA:</strong> AQI (Air Quality Index)
+          </div>
+          <div class="standard-item">
+            <strong>Europa:</strong> CAQI (Common Air Quality Index)
+          </div>
+          <div class="standard-item">
+            <strong>China:</strong> AQI chino
+          </div>
+          <div class="standard-item">
+            <strong>México:</strong> IMECA (Índice Metropolitano de Calidad del Aire)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="onClose()">
+        Cerrar
+      </button>
+    </div>
+  </div>
+</div>

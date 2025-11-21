@@ -1,0 +1,173 @@
+/* Estilos para enlaces de navegación del sidebar */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  color: #666;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-size: 0.9em;
+}
+
+.sidebar-link:hover {
+  background-color: #f8f9fa;
+  color: #007bff;
+  text-decoration: none;
+  transform: translateX(4px);
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.1);
+}
+
+.sidebar-link:active {
+  transform: translateX(2px);
+  background-color: #e3f2fd;
+}
+
+.sidebar-link i {
+  font-size: 1.1em;
+  min-width: 20px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar-link:hover i {
+  opacity: 1;
+  color: #007bff;
+}
+
+/* Animación para clicks */
+.sidebar-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 123, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.sidebar-link:active::before {
+  left: 100%;
+}
+
+/* Indicador de sección activa */
+.sidebar-link.active {
+  background-color: #007bff;
+  color: white;
+}
+
+.sidebar-link.active i {
+  color: white;
+  opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar-link {
+    padding: 6px 10px;
+    font-size: 0.85em;
+  }
+  
+  .sidebar-link i {
+    font-size: 1em;
+  }
+}
+
+/* Widget header improvements */
+.widget-header h6 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0;
+}
+
+/* Spacing adjustments */
+.widget-content ul li {
+  margin-bottom: 4px;
+}
+
+.widget-content ul li:last-child {
+  margin-bottom: 0;
+}
+
+/* Estilos para estadísticas dinámicas */
+.widget-stats .stats-title {
+  font-size: 0.85em;
+  font-weight: 500;
+  color: #555;
+}
+
+.widget-stats .stats-complete {
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.widget-stats .progress {
+  height: 6px;
+  margin-top: 4px;
+  margin-bottom: 8px;
+  background-color: #f1f1f1;
+  border-radius: 3px;
+}
+
+.widget-stats .progress-bar {
+  transition: width 0.8s ease-in-out;
+  border-radius: 3px;
+}
+
+/* Colores dinámicos para las barras de progreso */
+.progress-bar-success {
+  background-color: #28a745;
+}
+
+.progress-bar-warning {
+  background-color: #ffc107;
+}
+
+.progress-bar-danger {
+  background-color: #dc3545;
+}
+
+/* Estado de carga */
+.widget-stats .spinner-border-sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Animaciones para las estadísticas */
+.widget-stats li {
+  transition: all 0.3s ease;
+}
+
+.widget-stats li:hover {
+  background-color: rgba(0, 123, 255, 0.05);
+  border-radius: 4px;
+  padding: 4px;
+  margin: 0 -4px;
+}
+
+/* Tooltips mejorados para estadísticas */
+.stats-title {
+  cursor: help;
+  position: relative;
+}
+
+.stats-title:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  background: #333;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8em;
+  white-space: nowrap;
+  z-index: 1000;
+  opacity: 0.9;
+}

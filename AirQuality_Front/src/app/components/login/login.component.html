@@ -1,0 +1,87 @@
+<div class="body-sign">
+  <div class="center-sign">
+    <a href="/" class="logo float-left">
+      <img src="img/logo-default-alpha.png" height="70" alt="Air Quality Admin" />
+    </a>
+
+    <div class="panel card-sign">
+      <div class="card-title-sign mt-3 text-end">
+        <h2 class="title text-uppercase font-weight-bold m-0">
+          <i class="bx bx-user-circle me-1 text-6 position-relative top-5"></i> 
+          Iniciar Sesión
+        </h2>
+      </div>
+      <div class="card-body">
+        <!-- Alert para mostrar errores -->
+        <div *ngIf="error" class="alert alert-danger" role="alert">
+          {{ error }}
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <div class="form-group mb-3">
+            <label>Correo Electrónico</label>
+            <div class="input-group">
+              <input 
+                formControlName="email" 
+                type="email" 
+                class="form-control form-control-lg"
+                placeholder="usuario@ejemplo.com"
+                [class.is-invalid]="f['email'].invalid && f['email'].touched" />
+              <span class="input-group-text">
+                <i class="bx bx-user text-4"></i>
+              </span>
+            </div>
+            <div *ngIf="f['email'].invalid && f['email'].touched" class="invalid-feedback d-block">
+              <span *ngIf="f['email'].errors?.['required']">El correo electrónico es requerido</span>
+              <span *ngIf="f['email'].errors?.['email']">Por favor ingrese una dirección de correo válida</span>
+            </div>
+          </div>
+
+          <div class="form-group mb-3">
+            <div class="clearfix">
+              <label class="float-left">Contraseña</label>
+              <a href="pages-recover-password.html" class="float-end">¿Olvidaste tu contraseña?</a>
+            </div>
+            <div class="input-group">
+              <input 
+                formControlName="password" 
+                type="password" 
+                class="form-control form-control-lg"
+                [class.is-invalid]="f['password'].invalid && f['password'].touched" />
+              <span class="input-group-text">
+                <i class="bx bx-lock text-4"></i>
+              </span>
+            </div>
+            <div *ngIf="f['password'].invalid && f['password'].touched" class="invalid-feedback d-block">
+              La contraseña es requerida
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-sm-8">
+              <div class="checkbox-custom checkbox-default">
+                <input 
+                  id="RememberMe" 
+                  formControlName="rememberMe" 
+                  type="checkbox"/>
+                <label for="RememberMe">Recordarme</label>
+              </div>
+            </div>
+            <div class="col-sm-4 text-end">
+              <button 
+                type="submit" 
+                class="btn btn-primary mt-2"
+                [disabled]="loading || loginForm.invalid">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                {{ loading ? 'Iniciando Sesión...' : 'Iniciar Sesión' }}
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <p class="text-center text-muted mt-3 mb-3">&copy; Copyright 2025. Todos los Derechos Reservados.</p>
+  </div>
+</div>

@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2025-11-08T00:00:00.000Z" agent="5.0" etag="EDT_AirQuality_v1.0" version="24.7.17">
+  <diagram name="EDT - Proyecto Calidad del Aire" id="edt-air-quality">
+    <mxGraphModel dx="1422" dy="754" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- NIVEL 0 - PROYECTO PRINCIPAL -->
+        <mxCell id="project-root" value="Sistema de Monitoreo&#xa;de Calidad del Aire&#xa;(AirQuality System)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="450" y="20" width="200" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- NIVEL 1 - COMPONENTES PRINCIPALES -->
+        <mxCell id="frontend-component" value="1. Interfaz de Usuario&#xa;(Angular 19)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="150" width="150" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="backend-component" value="2. Servidor&#xa;(Servicios API)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="150" width="150" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="database-component" value="3. Base de Datos&#xa;(Gestión de Datos)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="150" width="150" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="infrastructure-component" value="4. Infraestructura&#xa;(Hardware/Red)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="150" width="150" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="integration-component" value="5. Integración&#xa;(Servicios Externos)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="850" y="150" width="150" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- NIVEL 2 - FRONTEND SUBSISTEMAS -->
+        <mxCell id="auth-system" value="1.1 Sistema de&#xa;Autenticación" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="10" y="260" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="layout-system" value="1.2 Sistema de&#xa;Layout" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="110" y="260" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="dashboard-system" value="1.3 Dashboard&#xa;Principal" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="10" y="320" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="charts-system" value="1.4 Sistema de&#xa;Gráficos" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="110" y="320" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- NIVEL 3 - FRONTEND DETALLES -->
+        <mxCell id="jwt-auth" value="1.1.1 Gestión Token&#xa;JWT" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="10" y="390" width="80" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="login-form" value="1.1.2 Formulario&#xa;&amp; Validación" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="10" y="430" width="80" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="route-guards" value="1.1.3 Protección&#xa;&amp; Seguridad" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="10" y="470" width="80" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="header-component" value="1.2.1 Componente&#xa;Encabezado" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="100" y="390" width="80" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="sidebar-component" value="1.2.2 Componente&#xa;Barra Lateral" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="100" y="430" width="80" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="navigation-service" value="1.2.3 Servicio&#xa;Navegación" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="100" y="470" width="80" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="liquid-meter" value="1.3.1 Medidor&#xa;Líquido D3.js" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="190" y="390" width="80" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="statistics-widget" value="1.3.2 Widget&#xa;Estadísticas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="190" y="430" width="80" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="alerts-display" value="1.3.3 Visualización&#xa;Alertas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="190" y="470" width="80" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="echarts-trends" value="1.4.1 Gráficos&#xa;Tendencias ECharts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="280" y="390" width="80" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="historical-chart" value="1.4.2 Gráfico&#xa;Histórico" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="280" y="430" width="80" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="reference-lines" value="1.4.3 Líneas&#xa;Referencia &amp; Zonas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="280" y="470" width="80" height="35" as="geometry" />
+        </mxCell>
+        
+        <!-- NIVEL 2 - BACKEND SUBSISTEMAS -->
+        <mxCell id="api-endpoints" value="2.1 Puntos Acceso&#xa;API REST" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="210" y="260" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="data-processing" value="2.2 Procesamiento&#xa;de Datos" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="310" y="260" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="alert-system" value="2.3 Sistema de&#xa;Alertas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="210" y="320" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="business-logic" value="2.4 Lógica de&#xa;Negocio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="310" y="320" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- NIVEL 3 - BACKEND DETALLES -->
+        <mxCell id="auth-endpoints" value="2.1.1 API&#xa;Autenticación" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="410" y="390" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="stations-api" value="2.1.2 API&#xa;Estaciones" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="410" y="430" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="measurements-api" value="2.1.3 API&#xa;Mediciones" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="410" y="470" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="alerts-api" value="2.1.4 API&#xa;Alertas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="410" y="510" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="iqa-calculation" value="2.2.1 Cálculo&#xa;ICA/AQI" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="490" y="390" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="data-validation" value="2.2.2 Validación&#xa;de Datos" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="490" y="430" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="data-aggregation" value="2.2.3 Agregación&#xa;de Datos" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="490" y="470" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="threshold-monitoring" value="2.3.1 Monitoreo&#xa;Umbrales" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="570" y="390" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="email-notifications" value="2.3.2 Notificaciones&#xa;por Correo" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="570" y="430" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="alert-management" value="2.3.3 Gestión&#xa;Alertas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="570" y="470" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="notification-rules" value="2.3.4 Motor Reglas&#xa;Notificación" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fffacd;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="570" y="510" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <!-- NIVEL 2 - BASE DE DATOS -->
+        <mxCell id="data-model" value="3.1 Modelo de&#xa;Datos" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="410" y="260" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="data-storage" value="3.2 Almacenamiento&#xa;de Datos" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="510" y="260" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="data-backup" value="3.3 Respaldo y&#xa;Recuperación" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="410" y="320" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="data-optimization" value="3.4 Optimización&#xa;de BD" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="510" y="320" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- NIVEL 3 - BASE DE DATOS DETALLES -->
+        <mxCell id="stations-table" value="3.1.1 Tabla&#xa;Estaciones" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6e6;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="650" y="390" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="measurements-table" value="3.1.2 Tabla&#xa;Mediciones" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6e6;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="650" y="430" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="alerts-table" value="3.1.3 Tabla&#xa;Alertas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6e6;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="650" y="470" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="users-table" value="3.1.4 Tabla&#xa;Usuarios" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6e6;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="650" y="510" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="historical-storage" value="3.2.1 Almacenamiento&#xa;Datos Históricos" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6e6;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="730" y="390" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="realtime-storage" value="3.2.2 Almacenamiento&#xa;Tiempo Real" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6e6;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="730" y="430" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="indexes-optimization" value="3.2.3 Índices &amp;&#xa;Optimización" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6e6;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="730" y="470" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <!-- NIVEL 2 - INFRAESTRUCTURA -->
+        <mxCell id="sensor-network" value="4.1 Red de&#xa;Sensores" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="610" y="260" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="communication" value="4.2 Comunicaciones" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="710" y="260" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="server-infrastructure" value="4.3 Infraestructura&#xa;de Servidores" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="610" y="320" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="security-infrastructure" value="4.4 Seguridad de&#xa;Infraestructura" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="710" y="320" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- NIVEL 3 - INFRAESTRUCTURA DETALLES -->
+        <mxCell id="pm10-sensors" value="4.1.1 Sensores&#xa;PM10" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6f3ff;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="810" y="390" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="data-loggers" value="4.1.2 Registradores&#xa;de Datos" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6f3ff;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="810" y="430" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="power-management" value="4.1.3 Gestión&#xa;Energía" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6f3ff;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="810" y="470" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="wifi-communication" value="4.2.1 Comunicación&#xa;WiFi" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6f3ff;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="890" y="390" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="cellular-backup" value="4.2.2 Respaldo&#xa;Celular" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6f3ff;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="890" y="430" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="network-protocols" value="4.2.3 Protocolos&#xa;de Red" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6f3ff;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="890" y="470" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <!-- NIVEL 2 - INTEGRACIÓN -->
+        <mxCell id="external-apis" value="5.1 APIs&#xa;Externas" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="810" y="260" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="email-service" value="5.2 Servicio de&#xa;Email" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="910" y="260" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="third-party" value="5.3 Servicios&#xa;Terceros" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="810" y="320" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="monitoring-tools" value="5.4 Herramientas&#xa;de Monitoreo" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="910" y="320" width="90" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- NIVEL 3 - INTEGRACIÓN DETALLES -->
+        <mxCell id="weather-api" value="5.1.1 API&#xa;Meteorológica" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3e6ff;strokeColor=#9673a6;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="970" y="390" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="geolocation-api" value="5.1.2 API&#xa;Geolocalización" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3e6ff;strokeColor=#9673a6;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="970" y="430" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="smtp-service" value="5.2.1 Servicio&#xa;SMTP" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3e6ff;strokeColor=#9673a6;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="390" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="email-templates" value="5.2.2 Plantillas&#xa;Correo" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3e6ff;strokeColor=#9673a6;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="430" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="email-queue" value="5.2.3 Sistema&#xa;Cola Correos" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3e6ff;strokeColor=#9673a6;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="470" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="email-delivery" value="5.2.4 Seguimiento&#xa;Estado Entrega" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3e6ff;strokeColor=#9673a6;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="510" width="70" height="35" as="geometry" />
+        </mxCell>
+        
+        <!-- CONEXIONES PRINCIPALES -->
+        <mxCell id="conn1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="project-root" target="frontend-component">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="project-root" target="backend-component">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="project-root" target="database-component">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="project-root" target="infrastructure-component">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="project-root" target="integration-component">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- CONEXIONES FRONTEND -->
+        <mxCell id="conn6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="frontend-component" target="auth-system">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="frontend-component" target="layout-system">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="frontend-component" target="dashboard-system">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="frontend-component" target="charts-system">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- CONEXIONES BACKEND -->
+        <mxCell id="conn10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="backend-component" target="api-endpoints">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="backend-component" target="data-processing">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="backend-component" target="alert-system">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="conn13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="backend-component" target="business-logic">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- LEYENDA -->
+        <mxCell id="legend-title" value="LEYENDA" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="570" width="100" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="legend-frontend" value="Interfaz de Usuario (Angular)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="600" width="120" height="25" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="legend-backend" value="Servidor (API)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="180" y="600" width="120" height="25" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="legend-database" value="Base de Datos" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="310" y="600" width="120" height="25" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="legend-infrastructure" value="Infraestructura" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="440" y="600" width="120" height="25" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="legend-integration" value="Integración" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="570" y="600" width="120" height="25" as="geometry" />
+        </mxCell>
+        
+        <!-- NOTAS IMPORTANTES -->
+        <mxCell id="notes-title" value="CARACTERÍSTICAS CLAVE:" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="650" width="200" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="notes-content" value="• Sistema en tiempo real con actualización cada 60 segundos&#xa;• Cálculo matemático preciso del ICA usando fórmula EPA&#xa;• Alertas automáticas por email cuando se superan umbrales&#xa;• Interfaz bilingüe (español) con navegación intuitiva&#xa;• Visualizaciones avanzadas: D3.js + ECharts&#xa;• Arquitectura modular y escalable (Angular 19 + Services)&#xa;• Gestión completa de alertas con estados leído/no leído&#xa;• Dashboard con estadísticas dinámicas del sistema&#xa;• Seguridad JWT con guards y interceptors&#xa;• Base de datos optimizada para consultas históricas" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="50" y="670" width="400" height="120" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="tech-stack-title" value="STACK TECNOLÓGICO:" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="470" y="650" width="200" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="tech-stack-content" value="Interfaz: Angular 19, TypeScript, Bootstrap, D3.js, ngx-echarts&#xa;Servidor: Node.js/Express (API REST), Autenticación JWT&#xa;Base de Datos: SQL Server / PostgreSQL&#xa;Visualización: ECharts, Medidor Líquido D3.js&#xa;Comunicación: HTTP/REST, WebSockets (futuro)&#xa;Correo: Servicio SMTP, Sistema de Colas&#xa;Sensores: Sensores PM10, Comunicación WiFi/Celular&#xa;Herramientas: Git, VS Code, npm, Angular CLI&#xa;Pruebas: Jasmine/Karma (interfaz), Jest (servidor)&#xa;Despliegue: Docker, Pipeline CI/CD" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="470" y="670" width="450" height="120" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

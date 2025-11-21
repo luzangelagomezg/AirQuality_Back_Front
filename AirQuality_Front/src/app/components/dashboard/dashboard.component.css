@@ -1,0 +1,122 @@
+.right-wrapper {
+    margin-right: 17px;
+}
+.multiselect-selected-text {
+    font-size: medium;
+}
+
+/* Efecto de resaltado para navegación */
+.section-highlight {
+    animation: sectionHighlight 2s ease-in-out;
+    border: 2px solid #007bff !important;
+    border-radius: 8px !important;
+}
+
+/* Efecto de resaltado para navegación */
+.section-highlight {
+    animation: sectionHighlight 2s ease-in-out;
+    border: 2px solid #007bff !important;
+    border-radius: 8px !important;
+}
+
+@keyframes sectionHighlight {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 20px rgba(0, 123, 255, 0);
+        transform: scale(1.01);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+        transform: scale(1);
+    }
+}
+
+/* Estilos para badges de alertas */
+.tm-title .badge.bg-danger {
+  animation: pulse-alert 2s infinite;
+}
+
+.tm-title .badge.bg-success {
+  background-color: #28a745 !important;
+}
+
+@keyframes pulse-alert {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+  }
+}
+
+/* Estilos para las alertas */
+.tm-items li {
+    transition: all 0.2s ease-in-out;
+}
+
+.tm-items li:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+    border-radius: 5px;
+}
+
+.tm-items li:hover .tm-box {
+    transform: translateX(2px);
+}
+
+.tm-box {
+    transition: transform 0.2s ease-in-out;
+    padding: 1rem;
+    border-left: 3px solid transparent;
+}
+
+.tm-items li:not(.opacity-75) .tm-box {
+    border-left-color: #007bff;
+}
+
+.tm-items li.opacity-75 .tm-box {
+    border-left-color: #dee2e6;
+}
+
+/* Animación para nuevas alertas */
+.badge.bg-danger {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+    }
+}
+
+/* Estilos para hashtags */
+.badge {
+    font-size: 0.75em;
+    font-weight: 500;
+}
+
+/* Loading state */
+.spinner-border {
+    width: 2rem;
+    height: 2rem;
+}
+
+/* Estados de alerta leída/no leída */
+.opacity-75 {
+    opacity: 0.75 !important;
+}
+
+.tm-items li:not(.opacity-75) {
+    font-weight: 500;
+}
